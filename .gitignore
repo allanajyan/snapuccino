@@ -2,3 +2,7 @@
 dist/
 .DS_Store
 .swiftpm/
+**/bin/
+**/obj/
+.vs/
+*.user
