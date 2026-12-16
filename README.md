@@ -34,6 +34,12 @@ Apparently the solution to too many subscriptions is another coffee-themed app. 
 
 ## Installation (Windows)
 
+### Download a prebuilt Windows x64 app
+
+The first [Windows build](https://github.com/allanajyan/snapuccino/actions/runs/49866216314) compiled successfully. Sign in to GitHub, open the run and download **Snapuccino-Windows-x64** under Artifacts. Unzip the entire folder and run `Snapuccino.exe`. The packaged app includes the .NET runtime, so the SDK is not required for this download. FFmpeg is still a separate dependency for recording. The app is unsigned, and GitHub build artifacts are temporary. See [Actions](https://github.com/allanajyan/snapuccino/actions/workflows/windows-build.yml) for new builds.
+
+### Build from source
+
 ### Requirements
 
 - Windows 10/11 (64-bit).
