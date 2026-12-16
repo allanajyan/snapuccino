@@ -24,7 +24,15 @@ Apparently the solution to having too many subscriptions is to make another coff
 - Customize keyboard shortcuts and access captures from the menu bar.
 - Keep your screenshots and recordings on your Mac.
 
-This is the macOS version. Windows and Linux are not supported.
+## Choose your platform
+
+| Platform | Branch | Status |
+| --- | --- | --- |
+| macOS 15+ | [main](https://github.com/allanajyan/snapuccino/tree/main) | Original Swift app |
+| Windows 10/11 (64-bit) | [windows](https://github.com/allanajyan/snapuccino/tree/windows) | Experimental Windows Forms port, v0.1.0 |
+| Linux | Not available | No Linux build |
+
+You're currently viewing the macOS branch. Windows installation instructions are in the [Windows README](https://github.com/allanajyan/snapuccino/blob/windows/README.md).
 
 ## Installation (macOS)
 Requires macOS 15 or newer and Xcode 16 or newer (including command-line developer tools). This is an early source preview. It has been tried on the creator’s Mac, but the full validation checklist below is still pending.
