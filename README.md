@@ -8,7 +8,7 @@
 
 A local-first screenshot, annotation and screen recording utility by [The Geekly Gal](https://projects.thegeeklygal.com/). Callie remains our unofficial quality assurance manager.
 
-**Windows edition | v0.1.1 | Experimental source preview**
+**Windows edition | v0.1.2 | Experimental source preview**
 
 Built this because I did not wanna pay for 3rd party apps like Zight or whatever.
 
@@ -106,6 +106,10 @@ The source was prepared without a Windows runtime. A successful build is not evi
 - Restart to check saved preferences and recent capture history.
 
 The original macOS source is retained in this branch for reference; the Windows project lives in `Windows/`.
+
+## Support the project
+
+Enjoying Snapuccino? [Buy The Geekly Gal a coffee ☕](https://buymeacoffee.com/thegeeklygal). The app remains free; support is entirely optional.
 
 ## Feedback
 

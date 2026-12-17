@@ -120,7 +120,13 @@ sealed class MainWindow : Form
             SavePrefs(); status.Text = "Settings saved."; }));
         var brand = new LinkLabel { Text = "Made by The Geekly Gal", AutoSize = true };
         brand.LinkClicked += (_,_) => OpenPath("https://projects.thegeeklygal.com/");
-        layout.Controls.Add(brand); Controls.Add(layout);
+        layout.Controls.Add(brand);
+        var support = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0,0,0,4) };
+        support.Controls.Add(new Label { Text = "Enjoying Snapuccino?", AutoSize = true, Font = new Font("Segoe UI",9), ForeColor = Theme.Coffee });
+        var coffee = new LinkLabel { Text = "☕ Buy me a coffee", AutoSize = true, Font = new Font("Segoe UI",9), LinkColor = Theme.Caramel, ActiveLinkColor = Theme.Coffee, VisitedLinkColor = Theme.Caramel };
+        coffee.LinkClicked += (_,_) => OpenPath("https://buymeacoffee.com/thegeeklygal");
+        support.Controls.Add(coffee); layout.Controls.Add(support);
+        Controls.Add(layout);
         var menu = new ContextMenuStrip();
         menu.Items.Add("Open Snapuccino", null, (_,_) => { Show(); WindowState = FormWindowState.Normal; Activate(); });
         menu.Items.Add("Capture area", null, (_,_) => Capture(1));
