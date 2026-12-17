@@ -115,7 +115,10 @@ struct EditorView: View {
                     if mark.tool == .text || mark.tool == .number {
                         Button("Edit text") { beginText(mark) }
                     }
-                    Button("Delete", role: .destructive, action: deleteSelection)
+                    Button(action: deleteSelection) {
+                        Image(systemName: "trash.fill").foregroundStyle(Color.red)
+                    }.buttonStyle(.bordered)
+                        .help("Delete selected annotation").accessibilityLabel("Delete selected annotation")
                         .keyboardShortcut(.delete, modifiers: [])
                     Text("Drag to move. Drag the corner handle to resize shapes; use the size slider for text.")
                         .font(.caption).foregroundStyle(model.palette.muted)

@@ -8,7 +8,7 @@
 
 A local-first screenshot, annotation and screen recording utility for macOS by [The Geekly Gal](https://projects.thegeeklygal.com/). Callie, my calico cat, is the unofficial quality assurance manager.
 
-**macOS edition | v0.1.2 | Source preview**
+**macOS edition | v0.1.3 | Source preview**
 
 ## Why did I make this?
 
@@ -29,7 +29,7 @@ Apparently the solution to having too many subscriptions is to make another coff
 | Platform | Branch | Status |
 | --- | --- | --- |
 | macOS 15+ | [main](https://github.com/allanajyan/snapuccino/tree/main) | Original Swift app |
-| Windows 10/11 (64-bit) | [windows](https://github.com/allanajyan/snapuccino/tree/windows) | Experimental Windows Forms port, v0.1.0 |
+| Windows 10/11 (64-bit) | [windows](https://github.com/allanajyan/snapuccino/tree/windows) | Experimental Windows Forms port |
 | Linux | Not available | No Linux build |
 
 You're currently viewing the macOS branch. Windows installation instructions are in the [Windows README](https://github.com/allanajyan/snapuccino/blob/windows/README.md).
@@ -91,7 +91,7 @@ This builds on the original single-screen recording implementation. Multiple dis
 ## Annotation (new in v0.1.2)
 - Choose Text, click the screenshot, enter your own words and press Apply. No placeholder stickers are added.
 - Select any annotation by clicking it. Drag it to move it, use the corner handle for shape resizing, or use the color and size controls. Text and number labels can be edited with **Edit text**.
-- Delete a selected object with the Delete button or Delete key. Undo/redo includes additions, edits, movement and deletion.
+- Delete a selected object with the red trash icon or Delete key. Undo/redo includes additions, edits, movement and deletion.
 - **Redact** now uses blur; **Solid** is an opaque black privacy mask. Blur is only visual masking and may be insufficient for sensitive material.
 - **Save screenshot…** opens a native save dialog to choose a filename and destination. Quick captures keep their automatic filenames.
 - Copy or export the flattened image as PNG or JPEG, without selection outlines. Screenshots are held in memory until saving.
