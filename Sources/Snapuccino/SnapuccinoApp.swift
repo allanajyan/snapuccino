@@ -57,7 +57,15 @@ import SwiftUI
             }
             Text(model.status).font(.caption).foregroundStyle(model.palette.muted).lineLimit(3)
             Divider()
-            HStack { Spacer(); Link("Made with caffeine by The Geekly Gal",destination:URL(string:"https://projects.thegeeklygal.com/")!).font(.caption); Spacer() }
+            VStack(spacing:4) {
+                Link("Made with caffeine by The Geekly Gal",destination:URL(string:"https://projects.thegeeklygal.com/")!).font(.caption)
+                HStack(spacing:5) {
+                    Text("Enjoying Snapuccino?").foregroundStyle(model.palette.muted)
+                    Link(destination:URL(string:"https://buymeacoffee.com/thegeeklygal")!) {
+                        Label("Buy me a coffee",systemImage:"cup.and.saucer.fill")
+                    }.foregroundStyle(model.palette.accent)
+                }.font(.caption)
+            }.frame(maxWidth:.infinity)
         }.padding(20).foregroundStyle(model.palette.ink).background(model.palette.bg).tint(model.palette.accent)
     }
     var capturePage:some View {

@@ -8,7 +8,7 @@
 
 A local-first screenshot, annotation and screen recording utility for macOS by [The Geekly Gal](https://projects.thegeeklygal.com/). Callie, my calico cat, is the unofficial quality assurance manager.
 
-**macOS edition | v0.1.3 | Source preview**
+**macOS edition | v0.1.4 | Source preview**
 
 ## Why did I make this?
 
@@ -118,6 +118,10 @@ Select a display region, entire display, or individual window. Optional micropho
 - Editor.swift: annotation editor and flattened export
 - SnapuccinoApp.swift: cozy SwiftUI app and menu bar
 - Assets: user-selected calico icon and application metadata
+
+## Support the project
+
+Enjoying Snapuccino? [Buy The Geekly Gal a coffee ☕](https://buymeacoffee.com/thegeeklygal). The app remains free; support is entirely optional.
 
 ## Feedback
 
