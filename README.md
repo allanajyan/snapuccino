@@ -8,7 +8,7 @@
 
 A local-first screenshot, annotation and screen recording utility for macOS by [The Geekly Gal](https://projects.thegeeklygal.com/). Callie, my calico cat, is the unofficial quality assurance manager.
 
-**macOS edition | v0.1.1 | Source preview**
+**macOS edition | v0.1.2 | Source preview**
 
 ## Why did I make this?
 
@@ -88,8 +88,13 @@ Every screenshot or recording shortcut opens a transparent picker on all connect
 
 This builds on the original single-screen recording implementation. Multiple displays are eligible individually; simultaneous composite captures spanning displays are not implemented. Protected, minimized and unavailable windows are subject to macOS ScreenCaptureKit permissions and visibility restrictions.
 
-## Annotation
-Arrow, rectangle, ellipse, freehand pen, highlighter, text, numbered markers, visual blur, opaque redaction, undo/redo, color and stroke selection. Save or copy the flattened image. Blur is cosmetic and may be reversible or insufficient; use solid redaction for sensitive material. Screenshots are captured in memory and only persisted when saving. Exports are PNG or JPEG.
+## Annotation (new in v0.1.2)
+- Choose Text, click the screenshot, enter your own words and press Apply. No placeholder stickers are added.
+- Select any annotation by clicking it. Drag it to move it, use the corner handle for shape resizing, or use the color and size controls. Text and number labels can be edited with **Edit text**.
+- Delete a selected object with the Delete button or Delete key. Undo/redo includes additions, edits, movement and deletion.
+- **Redact** now uses blur; **Solid** is an opaque black privacy mask. Blur is only visual masking and may be insufficient for sensitive material.
+- **Save screenshot…** opens a native save dialog to choose a filename and destination. Quick captures keep their automatic filenames.
+- Copy or export the flattened image as PNG or JPEG, without selection outlines. Screenshots are held in memory until saving.
 
 ## Recording
 Select a display region, entire display, or individual window. Optional microphone and system audio, MP4/H.264, up to 1440p at 30 fps. The menu icon turns into a recording indicator; stop with the menu or shortcut. Initial implementation does not have pause/resume, video editing, webcam, cross-display recording, or GIF conversion.

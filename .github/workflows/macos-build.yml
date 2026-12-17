@@ -1,0 +1,27 @@
+name: macOS build
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Sources/**'
+      - 'Package.swift'
+      - 'Assets/**'
+      - 'build.sh'
+      - '.github/workflows/macos-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify macOS application
+        run: bash build.sh
+      - name: Package application
+        run: ditto -c -k --sequesterRsrc --keepParent dist/Snapuccino.app dist/Snapuccino-macOS.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Snapuccino-macOS
+          path: dist/Snapuccino-macOS.zip
+          if-no-files-found: error

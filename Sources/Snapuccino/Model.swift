@@ -2,6 +2,7 @@ import AppKit
 import SwiftUI
 import Carbon
 import ScreenCaptureKit
+import UniformTypeIdentifiers
 
 enum CaptureAction: Int, CaseIterable, Identifiable {
     case annotate = 1, quick, full, window, recordArea, recordFull, stop
@@ -204,14 +205,30 @@ struct Palette {
             else { save(image) }
         } catch { status = "Capture failed: " + error.localizedDescription }
     }
-    func save(_ image: NSImage) {
+    func saveNamed(_ image: NSImage) -> String? {
+        let ext = format == "jpg" ? "jpg" : "png"
+        let panel = NSSavePanel()
+        panel.title = "Save screenshot"
+        panel.prompt = "Save"
+        panel.allowedContentTypes = [ext == "jpg" ? .jpeg : .png]
+        panel.canCreateDirectories = true
+        panel.isExtensionHidden = false
+        panel.directoryURL = folder
+        panel.nameFieldStringValue = (try? destination(ext).lastPathComponent) ?? "Snapuccino.\(ext)"
+        guard panel.runModal() == .OK, let url = panel.url else { return nil }
+        save(image, to: url)
+        return status
+    }
+    @discardableResult
+    func save(_ image: NSImage, to customURL: URL? = nil) -> Bool {
         do {
             guard let data = image.tiffRepresentation, let bitmap = NSBitmapImageRep(data:data), let encoded = bitmap.representation(using: format == "jpg" ? .jpeg : .png, properties:[.compressionFactor:0.9]) else { throw NSError(domain:"Snapuccino",code:1,userInfo:[NSLocalizedDescriptionKey:"Could not encode image."]) }
-            let url = try destination(format == "jpg" ? "jpg" : "png")
+            let url = try customURL ?? destination(format == "jpg" ? "jpg" : "png")
             try encoded.write(to:url,options:.atomic)
             if copy { NSPasteboard.general.clearContents(); NSPasteboard.general.writeObjects([image]) }
             refresh(); status = "Saved " + url.lastPathComponent
-        } catch { status = error.localizedDescription }
+            return true
+        } catch { status = error.localizedDescription; return false }
     }
     func openEditor(_ image: NSImage) {
         let window = NSWindow(contentRect:NSRect(x:0,y:0,width:980,height:680), styleMask:[.titled,.closable,.resizable,.miniaturizable], backing:.buffered,defer:false)
