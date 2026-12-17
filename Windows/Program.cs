@@ -161,8 +161,8 @@ sealed class MainWindow : Form
     void RefreshHistory()
     {
         history.Items.Clear();
-        try { if(Directory.Exists(prefs.Folder)) foreach(var f in new DirectoryInfo(prefs.Folder).EnumerateFiles("Snapuccino-*")
-            .Where(f=>new[]{".png",".jpg",".mp4"}.Contains(f.Extension.ToLowerInvariant())).OrderByDescending(f=>f.LastWriteTime).Take(30))
+        try { if(Directory.Exists(prefs.Folder)) foreach(var f in new DirectoryInfo(prefs.Folder).EnumerateFiles()
+            .Where(f=>new[]{".png",".jpg",".jpeg",".mp4"}.Contains(f.Extension.ToLowerInvariant())).OrderByDescending(f=>f.LastWriteTime).Take(30))
             history.Items.Add(f.FullName); } catch(Exception e){status.Text=e.Message;}
     }
     async void Capture(int action)

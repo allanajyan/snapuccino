@@ -8,7 +8,7 @@
 
 A local-first screenshot, annotation and screen recording utility by [The Geekly Gal](https://projects.thegeeklygal.com/). Callie remains our unofficial quality assurance manager.
 
-**Windows edition | v0.1.0 | Experimental source preview**
+**Windows edition | v0.1.1 | Experimental source preview**
 
 Built this because I did not wanna pay for 3rd party apps like Zight or whatever.
 
@@ -25,18 +25,18 @@ Apparently the solution to too many subscriptions is another coffee-themed app. 
 ## Windows features
 
 - Capture a custom area across monitors, the monitor under the cursor, or the visible bounds of a selected window.
-- Preview and annotate screenshots: pen, arrow, rectangle, ellipse, highlighter, text and opaque redaction. Undo/redo, copy and export as PNG or JPEG.
+- Preview and annotate screenshots: pen, arrow, rectangle, ellipse, highlighter, text, numbered markers, blur redaction and solid masks. Select, move, resize, recolor, edit text or delete annotations with the red trash icon; undo/redo includes object changes. Copy or save with a custom filename as PNG or JPEG.
 - Quick area screenshot saves immediately, with an optional clipboard copy.
 - Record a region, monitor or selected window's fixed screen area as H.264 MP4 using FFmpeg.
 - Use one optional DirectShow audio input (microphone or available system-audio capture device).
-- Tray menu, recent captures, save folder preferences and default global hotkeys.
+- Tray menu, recent images/videos in the selected save folder, save folder preferences and default global hotkeys.
 - Local files only; no subscription, account, backend or upload.
 
 ## Installation (Windows)
 
 ### Download a prebuilt Windows x64 app
 
-The first [Windows build](https://github.com/allanajyan/snapuccino/actions/runs/49866216314) compiled successfully. Sign in to GitHub, open the run and download **Snapuccino-Windows-x64** under Artifacts. Unzip the entire folder and run `Snapuccino.exe`. The packaged app includes the .NET runtime, so the SDK is not required for this download. FFmpeg is still a separate dependency for recording. The app is unsigned, and GitHub build artifacts are temporary. See [Actions](https://github.com/allanajyan/snapuccino/actions/workflows/windows-build.yml) for new builds.
+Open the latest successful [Windows build](https://github.com/allanajyan/snapuccino/actions/workflows/windows-build.yml). Sign in to GitHub, open the run and download **Snapuccino-Windows-x64** under Artifacts. Unzip the entire folder and run `Snapuccino.exe`. The packaged app includes the .NET runtime, so the SDK is not required for this download. FFmpeg is still a separate dependency for recording. The app is unsigned, and GitHub build artifacts are temporary. See [Actions](https://github.com/allanajyan/snapuccino/actions/workflows/windows-build.yml) for new builds.
 
 ### Build from source
 
@@ -74,6 +74,10 @@ Open `Windows\dist\win-x64\Snapuccino.exe`. Keep the other files in that folder 
 3. Copy the exact audio device name into Settings, then save. A microphone is optional. System audio depends on a compatible device being available (for example, Stereo Mix or an installed loopback capture device). Mixing two audio devices is not implemented.
 4. Record a short test and stop via Ctrl+Alt+7 or the system tray.
 
+## Annotation editor
+
+Select a drawing tool and draw on the screenshot. Text opens an entry dialog; click Apply to insert it. Use Select to click annotations, then drag them or resize shapes using the corner handle. Use Edit text for text and numbers, the red trash icon (or Delete) to remove them, and the color/size controls to edit styling. Redact is a cosmetic blur; use Solid for sensitive details. Save screenshot opens the standard Windows save dialog to name the file and choose its destination. Quick capture keeps an automatic filename.
+
 ## Shortcuts
 
 | Action | Default |
@@ -90,7 +94,7 @@ If another program registers a shortcut first, use the buttons or tray menu. To 
 
 ## Known limitations and testing
 
-This is an initial Windows port, not a feature-for-feature replacement for macOS. Window captures and recordings use visible screen pixels, so overlapping windows, movement and protected content can affect them. There is no isolated window stream, automatic WASAPI loopback, mixed audio, global shortcut editor, pause/resume, blur, numbered markers or video editor yet. Region selection spans the virtual desktop; test mixed DPI and monitors with negative coordinates. 
+This is an initial Windows port, not a feature-for-feature replacement for macOS. Window captures and recordings use visible screen pixels, so overlapping windows, movement and protected content can affect them. There is no isolated window stream, automatic WASAPI loopback, mixed audio, global shortcut editor, pause/resume or video editor yet. Region selection spans the virtual desktop; test mixed DPI and monitors with negative coordinates. 
 
 The source was prepared without a Windows runtime. A successful build is not evidence that capture or recording has been verified on a real Windows machine. Before distributing:
 - Build and launch on Windows 10/11.
